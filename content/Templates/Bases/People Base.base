@@ -1,0 +1,180 @@
+filters:
+  and:
+    - '!file.name.contains("template")'
+    - categories.contains(link("People"))
+    - '!file.hasTag("#subcategories")'
+formulas:
+  Age: (now() - note["date of birth"]).years.floor()
+properties:
+  file.name:
+    displayName: Name
+  note.tags:
+    displayName: Tags
+  note.birthday:
+    displayName: Date of Birth
+views:
+  - type: table
+    name: All people
+    order:
+      - file.name
+      - formula.Age
+      - date of employment
+      - role(s)
+      - org
+      - tags
+    sort:
+      - property: birthday
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: tags
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+    columnSize:
+      note.tags: 209
+      formula.Age: 99
+  - type: table
+    name: Directors
+    filters:
+      and:
+        - note["role(s)"].contains(link("Directors"))
+    order:
+      - file.name
+      - formula.Age
+      - date of employment
+      - role(s)
+      - org
+      - tags
+    sort:
+      - property: birthday
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: tags
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+    columnSize:
+      note.tags: 209
+      formula.Age: 99
+  - type: table
+    name: Management Staff
+    filters:
+      and:
+        - note["role(s)"].containsAny(link("Directors"), link("Management Staff"))
+    order:
+      - file.name
+      - formula.Age
+      - date of employment
+      - role(s)
+      - org
+      - tags
+    sort:
+      - property: birthday
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: tags
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+    columnSize:
+      note.tags: 209
+      formula.Age: 99
+  - type: table
+    name: hq-staff
+    filters:
+      and:
+        - org.contains(link("HQ"))
+    order:
+      - file.name
+      - formula.Age
+      - date of employment
+      - role(s)
+      - org
+      - tags
+    sort:
+      - property: birthday
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: tags
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+    columnSize:
+      note.tags: 209
+      formula.Age: 99
+  - type: table
+    name: 18-tai-seng-staff
+    filters:
+      and:
+        - org.contains(link("18 Tai Seng"))
+    order:
+      - file.name
+      - formula.Age
+      - date of employment
+      - role(s)
+      - org
+      - tags
+    sort:
+      - property: birthday
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: tags
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+    columnSize:
+      note.tags: 209
+      formula.Age: 99
+  - type: table
+    name: Principals
+    filters:
+      and:
+        - note["role(s)"].contains(link("Principals"))
+    order:
+      - file.name
+      - formula.Age
+      - date of employment
+      - role(s)
+      - org
+      - tags
+    sort:
+      - property: birthday
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: tags
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+    columnSize:
+      note.tags: 209
+      formula.Age: 99
+  - type: table
+    name: senior-teachers
+    filters:
+      and:
+        - note["role(s)"].contains(link("Senior Teachers"))
+    order:
+      - file.name
+      - formula.Age
+      - date of employment
+      - role(s)
+      - org
+      - tags
+    sort:
+      - property: birthday
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: tags
+        direction: ASC
+      - property: formula.Age
+        direction: DESC
+    columnSize:
+      note.tags: 209
+      formula.Age: 99

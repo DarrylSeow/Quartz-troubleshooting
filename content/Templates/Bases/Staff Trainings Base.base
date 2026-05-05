@@ -1,0 +1,50 @@
+filters:
+  and:
+    - '!file.name.contains("template")'
+    - categories.contains(link("Staff Trainings"))
+views:
+  - type: table
+    name: All Staff Trainings
+    order:
+      - file.name
+      - prepared by
+      - title
+      - training date
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: Trainings by contribution
+    filters:
+      and:
+        - note["prepared by"].contains(link(this.file.name))
+    order:
+      - file.name
+      - prepared by
+      - title
+      - training date
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: Contributed by HQ
+    filters:
+      and:
+        - '!list(note["prepared by"]).filter(value.asFile().hasLink("HQ")).isEmpty()'
+    order:
+      - file.name
+      - prepared by
+      - title
+      - training date
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC

@@ -1,0 +1,163 @@
+filters:
+  and:
+    - '!file.name.contains("template")'
+    - categories.contains(link("APs"))
+    - '!file.hasTag("#subcategories")'
+views:
+  - type: table
+    name: All APs
+    order:
+      - file.name
+      - AP ref number
+      - term
+      - tags
+      - prepared by
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: contributed-by-hq
+    filters:
+      and:
+        - '!list(note["prepared by"]).filter(value.asFile().hasLink("HQ")).isEmpty()'
+    order:
+      - file.name
+      - prepared by
+      - created
+      - procedure title
+      - doc number
+      - revision number
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: contributed-by-ts
+    filters:
+      and:
+        - '!list(note["prepared by"]).filter(value.asFile().hasLink("18 Tai Seng")).isEmpty()'
+    order:
+      - file.name
+      - prepared by
+      - created
+      - procedure title
+      - doc number
+      - revision number
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: term-3
+    filters:
+      and:
+        - term.contains(link("Term 3"))
+    order:
+      - file.name
+      - AP ref number
+      - term
+      - tags
+      - prepared by
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: term-1
+    filters:
+      and:
+        - term.contains(link("Term 1"))
+    order:
+      - file.name
+      - AP ref number
+      - term
+      - tags
+      - prepared by
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: curriculum-guidelines
+    filters:
+      or:
+        - file.links.contains(this)
+    order:
+      - file.name
+      - AP ref number
+      - term
+      - tags
+      - prepared by
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: term-2
+    filters:
+      and:
+        - term.contains(link("Term 2"))
+    order:
+      - file.name
+      - AP ref number
+      - term
+      - tags
+      - prepared by
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: term-4
+    filters:
+      and:
+        - term.contains(link("Term 4"))
+    order:
+      - file.name
+      - AP ref number
+      - term
+      - tags
+      - prepared by
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: aps-by-contribution
+    filters:
+      and:
+        - note["prepared by"].contains(link(this.file.name))
+    order:
+      - file.name
+      - AP ref number
+      - term
+      - tags
+      - prepared by
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC

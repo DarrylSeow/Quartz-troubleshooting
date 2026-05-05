@@ -1,0 +1,75 @@
+filters:
+  and:
+    - '!file.name.contains("template")'
+    - categories.contains(link("SOPs"))
+views:
+  - type: table
+    name: All SOPs
+    filters:
+      and:
+        - '!file.name.contains("template")'
+        - categories.contains(link("SOPs"))
+        - '!file.hasTag("subcategories")'
+    order:
+      - file.name
+      - prepared by
+      - created
+      - procedure title
+      - doc number
+      - revision number
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: sops-by-contribution
+    filters:
+      and:
+        - note["prepared by"].contains(link(this.file.name))
+    order:
+      - file.name
+      - prepared by
+      - created
+      - procedure title
+      - doc number
+      - revision number
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: contributed-by-hq
+    filters:
+      and:
+        - '!list(note["prepared by"]).filter(value.asFile().hasLink("HQ")).isEmpty()'
+    order:
+      - file.name
+      - prepared by
+      - created
+      - procedure title
+      - doc number
+      - revision number
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC
+  - type: table
+    name: contributed-by-18-tai-seng
+    filters:
+      and:
+        - '!list(note["prepared by"]).filter(value.asFile().hasLink("18 Tai Seng")).isEmpty()'
+    order:
+      - file.name
+      - prepared by
+      - created
+      - procedure title
+      - doc number
+      - revision number
+    sort:
+      - property: file.name
+        direction: ASC
+      - property: prepared by
+        direction: ASC

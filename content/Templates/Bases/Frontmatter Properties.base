@@ -1,0 +1,38 @@
+filters:
+  and:
+    - file.path == this.file.path
+views:
+  - type: cards
+    name: sop-properties
+    filters:
+      and:
+        - categories.contains(link("SOPs"))
+    order:
+      - file.name
+      - prepared by
+      - categories
+      - procedure title
+      - created
+      - last modified
+      - doc number
+      - revision number
+    rowHeight: medium
+    indentProperties: true
+    cardSize: 300
+    imageFit: contain
+  - type: cards
+    name: ap-properties
+    filters:
+      and:
+        - categories.contains(link("APs"))
+    order:
+      - file.name
+      - categories
+      - term
+      - tags
+      - created
+      - last modified
+      - prepared by
+      - AP ref number
+    cardSize: 300
+    imageFit: contain
